@@ -44,3 +44,5 @@ The "biome" field is a biome, a list of biome, or a biome tag that limits the bi
 
 The "fallback" field is false by default. If it's set to true, this palette is never chosen if at least one palette with fallback false exist. This is used to force certain biomes to always have some specific palettes. For instance, the non-biome-specific "mud" and "rocks" pond palettes have fallback set to true, while the "frozen" and "oasis" ones have fallback set to false, meaning that "mud" and "rocks" are never used in snowy and desert biomes.
 
+The "weight" field (default is 1) causes a palette to be chosen more or less frequently than the others.
+
