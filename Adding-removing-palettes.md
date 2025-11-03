@@ -20,7 +20,7 @@ To disable a palette, find the relevant file from one of the links above and add
       "fallback": true
     }
 
-## Adding a palette
+## Adding/replacing a palette
 The minimal structure of a JSON file adding a palette is this:
 
     {
@@ -31,7 +31,11 @@ The minimal structure of a JSON file adding a palette is this:
         }
     }
 
-The actual content in *entries* depends on the type of feature being edited. For instance, the entry with name "mushroom" in the fairy rings decides which blocks to use where the mushroom are placed. The value can be a block name (e.g. "red_mushroom") or a pattern from which a random block is chosen every time (e.g. "red_mushroom;brown_mushroom"). The special block "*" means "leave as it is, don't (re)place anything". 
+The actual content in *entries* depends on the type of feature being edited. For instance, the entry with name "mushroom" in the fairy rings decides which blocks to use where the mushroom are placed. The value can be a block name (e.g. "red_mushroom") or a pattern from which a random block is chosen every time (e.g. "red_mushroom;brown_mushroom"). The special block "*" means "leave as it is, don't (re)place anything". You can also specify multiple patterns as an entry values:
+
+    "mushroom": [ "red_mushroom", "brown_mushroom", "red_mushroom;brown_mushroom" ]
+
+This is equivalent to defining three palettes instead of one. One will always use red mushrooms, another one will always use brown mushroom, and the last one will mix red and brown mushroom in the same ring. 
 
 ### Optional fields
 The "biome" field is a biome, a list of biome, or a biome tag that limits the biomes in which the palette is used:
