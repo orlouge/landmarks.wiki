@@ -51,3 +51,19 @@ The "fallback" field is false by default. If it's set to true, this palette is n
 
 The "weight" field (default is 1) causes a palette to be chosen more or less frequently than the others.
 
+## Variants
+The "rocks" feature has other files in which parts of the palette are defined:
+
+    data/landmarks/landmarks_worldgen/generators/rocks/overgrown/yes Blocks for the overgrown variant of the rocks feature 
+    data/landmarks/landmarks_worldgen/generators/rocks/flowers/... Flower palettes for the overgrown variant of the rocks feature 
+    data/landmarks/landmarks_worldgen/generators/rocks/mossy/yes Blocks for the mossy variant of some palettes 
+
+Note that the overgrown variant exist for every palette. You can add the mossy variant and the inverted noise variant (which inverts the top-bottom gradient) to your custom palette:
+
+    "variants": {
+      "mossy": ["no", {
+        "variant_name": "yes",
+        "has_variants": {"overgrown": "yes"}
+      }],
+      "layered_noise": ["normal", "inverted"]
+    },
