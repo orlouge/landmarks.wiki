@@ -31,7 +31,8 @@ The minimal structure of a JSON file adding a palette is this:
         }
     }
 
-The actual content in *entries* depends on the type of feature being edited. For instance, the entry with name "mushroom" in the fairy rings decides which blocks to use where the mushroom are placed. The value can be a block name (e.g. "red_mushroom") or a pattern from which a random block is chosen every time (e.g. "red_mushroom;brown_mushroom"). The special block "*" means "leave as it is, don't (re)place anything". You can also specify multiple patterns as an entry values:
+The actual content in *entries* depends on the type of feature being edited. For instance, the entry with name "mushroom" in the fairy rings decides which blocks to use where the mushroom are placed. The value can be a block name (e.g. "red_mushroom") or a pattern from which a random block is chosen every time (e.g. "red_mushroom;brown_mushroom"). The special block "*" means "leave as it is, don't (re)place anything". Blocks beginning with "%" are references to other entries in the same palette (which cannot be circular).
+You can also specify multiple patterns as an entry values:
 
     "mushroom": [ "red_mushroom", "brown_mushroom", "red_mushroom;brown_mushroom" ]
 
